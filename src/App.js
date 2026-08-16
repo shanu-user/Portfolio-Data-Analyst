@@ -1,23 +1,62 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Navigation from './components/Navigation';
+import Footer from './components/Footer';
+import Hero from './sections/Hero';
+import About from './sections/About';
+import Projects from './sections/Projects';
+import Resume from './sections/Resume';
+import Contact from './sections/Contact';
+import DashboardPage from './sections/DashboardPage';
+import CertificatePage from './sections/CertificatePage';
 
 function App() {
+  const [view, setView] = useState('home');
+  const [certificate, setCertificate] = useState(null);
+
+  const openDashboard = () => {
+    setView('dashboard');
+    window.scrollTo(0, 0);
+  };
+
+  const openCertificate = (cert) => {
+    setCertificate(cert);
+    setView('certificate');
+    window.scrollTo(0, 0);
+  };
+
+  const goHome = () => {
+    setView('home');
+    window.scrollTo(0, 0);
+  };
+
+  const navigateHome = (hash) => {
+    setView('home');
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      if (hash && hash !== '#home') {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
+  if (view === 'dashboard') {
+    return <DashboardPage onBack={goHome} />;
+  }
+
+  if (view === 'certificate') {
+    return <CertificatePage certificate={certificate} onBack={goHome} onNavigate={navigateHome} />;
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navigation />
+      <Hero />
+      <About onOpenCertificate={openCertificate} />
+      <Projects onOpenDashboard={openDashboard} />
+      <Resume />
+      <Contact />
+      <Footer />
     </div>
   );
 }
